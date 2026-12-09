@@ -6,6 +6,7 @@ from pathlib import Path
 import yaml
 
 from .isa import OPERATIONS, Field, Instruction
+from .machine_code import encode, format_bytes
 
 
 def parse_operand(field: Field, value: object) -> int:
@@ -55,17 +56,28 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Ассемблер УВМ, вариант 7")
     parser.add_argument("source", type=Path, help="исходная программа YAML")
     parser.add_argument("output", type=Path, help="путь к выходному файлу")
-    parser.add_argument(
-        "--test", action="store_true", help="напечатать поля команд",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--test", action="store_true", help="напечатать байты каждой команды",
+    )
+    mode.add_argument(
+        "--test-ir", action="store_true", help="напечатать поля каждой команды",
     )
     args = parser.parse_args()
     try:
         program = parse_program(args.source.read_text(encoding="utf-8"))
+        encoded = [encode(instruction) for instruction in program]
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_bytes(b"".join(encoded))
     except (OSError, ValueError, yaml.YAMLError) as error:
         parser.exit(1, f"Ошибка ассемблера: {error}\n")
-    if args.test:
+    if args.test_ir:
         for instruction in program:
             print(instruction.format_fields())
+    if args.test:
+        for data in encoded:
+            print(format_bytes(data))
+    print(f"Ассемблировано команд: {len(program)}")
 
 
 if __name__ == "__main__":
