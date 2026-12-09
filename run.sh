@@ -7,12 +7,16 @@ case "${1:-}" in
         shift
         exec "$python_cmd" -m src.assembler "$@"
         ;;
+    interpret)
+        shift
+        exec "$python_cmd" -m src.interpreter "$@"
+        ;;
     test)
         shift
         exec "$python_cmd" -m unittest discover -s tests -v "$@"
         ;;
     *)
-        printf '%s\n' 'Использование: ./run.sh {assemble|test} [аргументы]' >&2
+        printf '%s\n' 'Использование: ./run.sh {assemble|interpret|test} [аргументы]' >&2
         exit 2
         ;;
 esac

@@ -1,0 +1,19 @@
+# R0 и R1 содержат адреса начала исходного и нового массивов.
+- LOAD: {reg: 0, value: 100}
+- LOAD: {reg: 1, value: 200}
+- LOAD: {reg: 2, value: 12}
+- WRITE: {offset: 0, src: 2, base: 0}
+- LOAD: {reg: 2, value: 0}
+- WRITE: {offset: 1, src: 2, base: 0}
+- LOAD: {reg: 2, value: 99}
+- WRITE: {offset: 2, src: 2, base: 0}
+- LOAD: {reg: 2, value: 5}
+- WRITE: {offset: 3, src: 2, base: 0}
+- READ: {base: 0, dest: 3, offset: 0}
+- WRITE: {offset: 0, src: 3, base: 1}
+- READ: {base: 0, dest: 3, offset: 1}
+- WRITE: {offset: 1, src: 3, base: 1}
+- READ: {base: 0, dest: 3, offset: 2}
+- WRITE: {offset: 2, src: 3, base: 1}
+- READ: {base: 0, dest: 3, offset: 3}
+- WRITE: {offset: 3, src: 3, base: 1}
