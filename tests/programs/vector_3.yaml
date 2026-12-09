@@ -1,0 +1,31 @@
+# Входной вектор находится в M[100..105], выходной — в M[200..205].
+- LOAD: {reg: 0, value: 100}
+- LOAD: {reg: 1, value: 83}
+
+# Заполняем входной вектор, используя R2 как временный регистр.
+- LOAD: {reg: 2, value: 84}
+- WRITE: {offset: 0, src: 2, base: 0}
+- LOAD: {reg: 2, value: 100}
+- WRITE: {offset: 1, src: 2, base: 0}
+- LOAD: {reg: 2, value: 524287}
+- WRITE: {offset: 2, src: 2, base: 0}
+- LOAD: {reg: 2, value: 90}
+- WRITE: {offset: 3, src: 2, base: 0}
+- LOAD: {reg: 2, value: 88}
+- WRITE: {offset: 4, src: 2, base: 0}
+- LOAD: {reg: 2, value: 200}
+- WRITE: {offset: 5, src: 2, base: 0}
+
+# R3 хранит адрес текущего элемента для команды GT.
+- LOAD: {reg: 3, value: 100}
+- GT: {dest: 200, ptr: 3, rhs: 1}
+- LOAD: {reg: 3, value: 101}
+- GT: {dest: 201, ptr: 3, rhs: 1}
+- LOAD: {reg: 3, value: 102}
+- GT: {dest: 202, ptr: 3, rhs: 1}
+- LOAD: {reg: 3, value: 103}
+- GT: {dest: 203, ptr: 3, rhs: 1}
+- LOAD: {reg: 3, value: 104}
+- GT: {dest: 204, ptr: 3, rhs: 1}
+- LOAD: {reg: 3, value: 105}
+- GT: {dest: 205, ptr: 3, rhs: 1}

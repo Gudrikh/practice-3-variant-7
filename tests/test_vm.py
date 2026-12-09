@@ -44,3 +44,20 @@ class VirtualMachineTests(TestCase):
         machine = run_example("compare.yaml")
         self.assertEqual(machine.dump(100, 100), {100: 90})
         self.assertEqual(machine.dump(300, 302), {300: 1, 301: 0, 302: 0})
+
+    def test_vector_comparison(self):
+        examples = (
+            ("vector_1.yaml", [12, 83, 84, 0, 150, 82], [0, 0, 1, 0, 1, 0]),
+            ("vector_2.yaml", [83, 82, 1, 0, 40, 81], [0, 0, 0, 0, 0, 0]),
+            (
+                "vector_3.yaml",
+                [84, 100, 524287, 90, 88, 200],
+                [1, 1, 1, 1, 1, 1],
+            ),
+        )
+        for filename, source, expected in examples:
+            with self.subTest(filename=filename):
+                machine = run_example(filename)
+                self.assertEqual(list(machine.dump(100, 105).values()), source)
+                result = list(machine.dump(200, 205).values())
+                self.assertEqual(result, expected)
