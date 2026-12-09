@@ -1,0 +1,4 @@
+- LOAD: {reg: 81, value: 914}
+- READ: {base: 19, dest: 37, offset: 673}
+- WRITE: {offset: 274, src: 16, base: 10}
+- GT: {dest: 327, ptr: 29, rhs: 84}
