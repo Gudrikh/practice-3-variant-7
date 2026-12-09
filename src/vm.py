@@ -1,7 +1,9 @@
 """Регистры, память данных и цикл выполнения УВМ."""
 
-from .isa import CONSTANT_BITS, LOAD, OFFSET_BITS, READ, REGISTER_BITS, WRITE
-from .isa import Instruction
+from .isa import (
+    CONSTANT_BITS, GT, LOAD, OFFSET_BITS, READ, REGISTER_BITS, WRITE,
+    Instruction,
+)
 from .machine_code import decode
 
 REGISTER_COUNT = 1 << REGISTER_BITS
@@ -29,8 +31,12 @@ class VirtualMachine:
             offset, src, base = instruction.operands
             address = self.registers[base] + offset
             self.memory[address] = self.registers[src]
+        elif opcode == GT:
+            dest, ptr, rhs = instruction.operands
+            left = self.memory.get(self.registers[ptr], 0)
+            self.memory[dest] = int(left > self.registers[rhs])
         else:
-            raise ValueError(f"выполнение кода {opcode} пока не реализовано")
+            raise ValueError(f"неизвестный код операции {opcode}")
 
     def run(self, program: bytes) -> None:
         """Декодировать и выполнить команды по порядку."""

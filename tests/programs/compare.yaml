@@ -1,0 +1,8 @@
+# M[100] = 90. Сравниваем её с 80, 90 и 100.
+- LOAD: {reg: 0, value: 100}
+- LOAD: {reg: 1, value: 90}
+- WRITE: {offset: 0, src: 1, base: 0}
+- LOAD: {reg: 2, value: 80}
+- GT: {dest: 300, ptr: 0, rhs: 2}
+- GT: {dest: 301, ptr: 0, rhs: 1}
+- GT: {dest: 302, ptr: 0, rhs: 0}

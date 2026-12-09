@@ -39,3 +39,8 @@ class VirtualMachineTests(TestCase):
         for program in (b"\x1f", b"\x10\x00"):
             with self.subTest(program=program), self.assertRaises(ValueError):
                 VirtualMachine().run(program)
+
+    def test_greater_than(self):
+        machine = run_example("compare.yaml")
+        self.assertEqual(machine.dump(100, 100), {100: 90})
+        self.assertEqual(machine.dump(300, 302), {300: 1, 301: 0, 302: 0})
